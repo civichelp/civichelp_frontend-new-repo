@@ -13,21 +13,6 @@ import MyComplaints from "../pages/Home/Citizen/MyComplaints";
 
 import ProtectedRoute from "./ProtectedRoute";
 
-// Authority
-import AuthorityLayout from "../pages/Home/Authority/AuthorityLayout";
-import AuthorityDashboard from "../pages/Home/Authority/AuthorityDashboard";
-import AllComplaints from "../pages/Home/Authority/AllComplaints";
-import ComplaintDetails from "../pages/Home/Authority/ComplaintDetails";
-import UpdateComplaint from "../pages/Home/Authority/UpdateComplaint";
-
-// Admin
-import AdminLayout from "../pages/Home/Admin/AdminLayout";
-import AdminDashboard from "../pages/Home/Admin/AdminDashboard";
-import ManageUsers from "../pages/Home/Admin/ManageUsers";
-import ManageComplaints from "../pages/Home/Admin/ManageComplaints";
-import ManageCategories from "../pages/Home/Admin/ManageCategories";
-import ManageAuthorities from "../pages/Home/Admin/ManageAuthorities";
-
 const router = createBrowserRouter([
   {
     path: "/",
@@ -62,67 +47,6 @@ const router = createBrowserRouter([
             path: "citizen/my-complaints",
             Component: MyComplaints,
           },
-        ],
-      },
-
-      // ================= AUTHORITY PROTECTED ROUTES =================
-      {
-        path: "authority",
-        element: (
-          <ProtectedRoute allowedRoles={["authority"]}>
-            <AuthorityLayout />
-          </ProtectedRoute>
-        ),
-        children: [
-          {
-            index: true,
-            element: <AuthorityDashboard />,
-          },
-          {
-            path: "complaints",
-            element: <AllComplaints />,
-          },
-          {
-            path: "complaints/:id",
-            element: <ComplaintDetails />,
-          },
-          {
-            path: "complaints/:id/update",
-            element: <UpdateComplaint />,
-          },
-        ],
-      },
-
-      // ================= ADMIN PROTECTED ROUTES =================
-      {
-        path: "admin",
-        element: (
-          <ProtectedRoute allowedRoles={["admin"]}>
-            <AdminLayout />
-          </ProtectedRoute>
-        ),
-        children: [
-          {
-            path: "dashboard",
-            element: <AdminDashboard />,
-          },
-          {
-            path: "users",
-            element: <ManageUsers />,
-          },
-          {
-            path: "complaints",
-            element: <ManageComplaints />,
-          },
-          {
-            path: "categories",
-            element: <ManageCategories />,
-          },
-          {
-            path: "authorities",
-            element: <ManageAuthorities />,
-          },
-          
         ],
       },
     ],

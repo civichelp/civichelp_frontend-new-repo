@@ -15,8 +15,6 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const isLoggedIn = !!user;
-  const normalizedRole = role?.toLowerCase()?.trim();
-  const isAdmin = normalizedRole === "admin";
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -39,31 +37,19 @@ export default function Navbar() {
     { name: "How It Works", to: "/#how-it-works" },
   ];
 
-  // Role-based navigation
+  // Citizen navigation only
   const roleItems = {
     citizen: [
       { name: "Dashboard", to: "/citizen/dashboard" },
       { name: "Submit Complaint", to: "/citizen/submit-complaint" },
       { name: "My Complaints", to: "/citizen/my-complaints" },
     ],
-
-    authority: [
-      { name: "Dashboard", to: "/authority" },
-      { name: "All Complaints", to: "/authority/complaints" },
-    ],
-
-    admin: [
-      { name: "Dashboard", to: "/admin/dashboard" },
-      { name: "Manage Users", to: "/admin/users" },
-      { name: "Manage Complaints", to: "/admin/complaints" },
-      { name: "Manage Categories", to: "/admin/categories" },
-      { name: "Manage Authorities", to: "/admin/authorities" },
-    ],
   };
 
+  const normalizedRole = role?.toLowerCase()?.trim();
   const currentRoleItems = roleItems[normalizedRole] || [];
 
-  // Prevent navigation flickering during authentication loading
+  // Navigation visibility
   const visibleNavItems = loading
     ? []
     : isLoggedIn
@@ -115,9 +101,7 @@ export default function Navbar() {
     return (
       <>
         {visibleNavItems.map((item) => {
-          const compactClass = isAdmin && !mobile
-            ? "px-3 py-2 text-[12px]"
-            : "px-5 py-2.5";
+          const compactClass = "px-5 py-2.5";
 
           return item.end ? (
             <NavLink
@@ -198,13 +182,7 @@ export default function Navbar() {
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <div
-          className={`hidden min-h-[42px] items-center rounded-full border border-slate-200/80 bg-slate-50/80 md:flex ${
-            isAdmin
-              ? "gap-0 p-1"
-              : "gap-1 p-1.5"
-          }`}
-        >
+        <div className="hidden min-h-[42px] items-center gap-1 rounded-full border border-slate-200/80 bg-slate-50/80 p-1.5 md:flex">
           <NavigationLinks />
         </div>
 
